@@ -54,7 +54,7 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 2. No aparelho do dono, toque em **Modo** (canto de cima) → **Gerente** e crie o **PIN do gerente** (4 a 8 números).
    No tablet da cozinha, toque em **Modo** → **Tablet da cozinha e bar** e digite o PIN.
    O PIN pode ser trocado em **Cardápio → Trocar PIN do gerente**.
-3. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina número de mesas e taxa de serviço.
+3. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina o número de mesas.
 4. **Celular do garçom:** abra o endereço → menu do navegador → **Adicionar à tela inicial**. Fica como um app.
    Toque em **Ativar avisos** e permita as notificações.
    Quando a cozinha marca **Pronto**, o celular apita, vibra e mostra a mesa e os pratos na tela inteira.
@@ -73,7 +73,7 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 - **Urgente** passa o pedido na frente. **Segurar** deixa o prato principal esperando até o garçom tocar em **Liberar**.
 - **Repetir** lança de novo uma rodada igual.
 - Quando fica pronto, o celular apita e vibra. A aba **Para servir** mostra o que buscar.
-- **Fechar conta**: taxa de serviço, desconto, divisão por pessoa, vários pagamentos (Pix, crédito, débito, dinheiro com troco) e **Copiar conta** para mandar no WhatsApp.
+- **Fechar conta** (sem taxa de serviço): desconto, divisão por pessoa, vários pagamentos (Pix, crédito, débito, dinheiro com troco) e **Copiar conta** para mandar no WhatsApp.
 
 **Cozinha / Bar**
 - Fila na ordem de chegada, com urgentes primeiro e tempo correndo (laranja a partir de 15 min, vermelho a partir de 25).
@@ -83,7 +83,7 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 - **Desfazer** se marcou pronto por engano.
 
 **Gestão**
-- Recebido no dia, valor em aberto, ticket médio, gasto por pessoa, taxa de serviço e tempo médio de cozinha e bar.
+- Recebido no dia, valor em aberto, ticket médio, gasto por pessoa e tempo médio de cozinha e bar.
 - Pedidos por hora, formas de pagamento, mais vendidos e vendas por garçom.
 - **Copiar planilha** das contas fechadas para colar no Excel ou Google Planilhas.
 

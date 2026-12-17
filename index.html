@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vó Lita – Pedidos</title>
-<meta name="claude:search" content="Sistema de pedidos para restaurante: o garçom usa um mapa de mesas no celular, lança pedidos e eles vão na hora para a tela da cozinha ou do bar, num tablet. A cozinha marca item por item, vê o resumo de produção e esgota pratos em tempo real. Inclui fechamento de conta com taxa de serviço, divisão por pessoa e formas de pagamento, além de painel de gestão do dia. Parecido com um KDS (kitchen display system), comanda eletrônica e PDV de restaurante.">
+<meta name="claude:search" content="Sistema de pedidos para restaurante: o garçom usa um mapa de mesas no celular, lança pedidos e eles vão na hora para a tela da cozinha ou do bar, num tablet. A cozinha marca item por item, vê o resumo de produção e esgota pratos em tempo real. Inclui fechamento de conta com desconto, divisão por pessoa e formas de pagamento, além de painel de gestão do dia. Parecido com um KDS (kitchen display system), comanda eletrônica e PDV de restaurante.">
 <meta name="theme-color" content="#b3261e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -50,8 +50,16 @@ nav:not([hidden])+.mbtn{margin-left:0}
 .opc{display:flex;gap:12px;align-items:center;border:2px solid var(--line,#e6dfd8);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;min-height:54px}
 .opc input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--red)}
 .opc:has(input:checked){border-color:var(--red);background:#fff4f2}
-.aviso{position:fixed;inset:0;z-index:50;background:var(--grn);color:#fff;display:grid;place-items:center;padding:24px;text-align:center;animation:entra .25s ease-out}
+.aviso{position:fixed;inset:0;z-index:50;background:#14803e;color:#fff;display:grid;place-items:center;padding:24px;text-align:center;animation:entra .25s ease-out,pisca 1s steps(1) infinite}
+.aviso::before{content:"";position:absolute;inset:0;border:14px solid #ffd400;animation:borda .5s steps(1) infinite;pointer-events:none}
 @keyframes entra{from{transform:scale(.96);opacity:0}}
+@keyframes pisca{0%{background:#14803e}50%{background:#c41e1e}}
+@keyframes borda{0%{opacity:1}50%{opacity:0}}
+.aviso h2{animation:pulsa .8s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.12)}}
+.aviso .sino{font-size:64px;line-height:1;animation:balanca .5s ease-in-out infinite;display:inline-block}
+@keyframes balanca{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.aviso,.aviso::before,.aviso h2,.aviso .sino{animation:none}}
 .aviso .box{max-width:520px;width:100%}
 .aviso small{font-weight:800;font-size:17px;opacity:.92}
 .aviso h2{font-size:clamp(44px,13vw,76px);margin:6px 0 4px}
@@ -348,7 +356,7 @@ pre,.scroll{overflow-x:auto}
   <h2>Mesas abertas</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>Mesa</th><th>Aberta há</th><th>Garçom</th><th class="r">Consumo</th><th></th></tr></thead><tbody id="abertas"></tbody></table></div>
   <div class="row" style="margin-top:22px"><h2 class="sp" style="margin:0">Contas fechadas</h2><button class="ghost" id="copiar">Copiar planilha</button></div>
-  <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Hora</th><th>Mesa</th><th>Pessoas</th><th>Pagamento</th><th class="r">Serviço</th><th class="r">Total</th></tr></thead><tbody id="fechadas"></tbody></table></div>
+  <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Hora</th><th>Mesa</th><th>Pessoas</th><th>Pagamento</th><th class="r">Total</th></tr></thead><tbody id="fechadas"></tbody></table></div>
   <h2>Manutenção</h2>
   <p class="meta">Apague registros antigos de vez em quando para o sistema continuar rápido e dentro do plano gratuito do Firebase.</p>
   <button class="ghost" id="limpar">Apagar registros com mais de 60 dias</button>
@@ -360,7 +368,6 @@ pre,.scroll{overflow-x:auto}
   <p class="meta">Tudo salva sozinho e aparece na hora nos celulares e na cozinha.</p>
   <div class="grid2" style="max-width:560px">
     <div><label class="lbl" for="cfMesas">Número de mesas</label><input id="cfMesas" type="number" min="1" max="99" inputmode="numeric"></div>
-    <div><label class="lbl" for="cfServ">Taxa de serviço (%)</label><input id="cfServ" type="number" min="0" max="30" inputmode="decimal"></div>
     <div><label class="lbl" for="cfPin">Trocar PIN do gerente</label><input id="cfPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Novo PIN"></div>
   </div>
   <h2>Adicionar item</h2>
@@ -565,19 +572,34 @@ function renderAviso(){
   avisos=avisos.filter(id=>pedidos.some(p=>p.id===id&&p.status==='pronto'));
   const el=$('#aviso');if(!avisos.length||modo==='cozinha'){el.hidden=true;el.innerHTML='';return}
   const p=pedidos.find(x=>x.id===avisos[0]),id=esc(p.id);
-  el.innerHTML=`<div class="box" role="alertdialog" aria-label="Pedido pronto para servir"><small>Pronto para servir · ${SET[setorOf(p)]}</small><h2>${esc(mesaTxt(p.mesa))}</h2>
+  el.innerHTML=`<div class="box" role="alertdialog" aria-label="Pedido pronto para servir"><div class="sino" aria-hidden="true">🔔</div><br><small>Pronto para servir · ${SET[setorOf(p)]}</small><h2>${esc(mesaTxt(p.mesa))}</h2>
    <ul>${(p.itens||[]).map(i=>`<li>${esc(i.qtd)}× ${esc(i.nome)}${i.obs?`<span>${esc(i.obs)}</span>`:''}</li>`).join('')}</ul>
    <button class="b1" data-act="avServido" data-id="${id}">Já servi na mesa</button><button class="b2" data-act="avOk" data-id="${id}">Vou buscar agora</button>
    ${avisos.length>1?`<div class="mais">Mais ${avisos.length-1} pedido${avisos.length>2?'s':''} pronto${avisos.length>2?'s':''} esperando</div>`:''}</div>`;
   el.hidden=false;
 }
-function chamar(n=3){beep(n);try{navigator.vibrate?.([400,150,400,150,400])}catch{}}
+/* sirene: duas ondas fortes subindo e descendo, 3 ciclos (~2,4 s), volume máximo */
+function sirene(){if(!actx)return;try{
+  const t0=actx.currentTime,g=actx.createGain(),c=actx.createDynamicsCompressor();
+  g.connect(c);c.connect(actx.destination);
+  g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(1,t0+.04);
+  g.gain.setValueAtTime(1,t0+2.3);g.gain.exponentialRampToValueAtTime(.0001,t0+2.45);
+  for(const [tipo,mult] of [['square',1],['sawtooth',1.5]]){const o=actx.createOscillator();o.type=tipo;
+    for(let i=0;i<3;i++){const t=t0+i*.8;o.frequency.setValueAtTime(700*mult,t);o.frequency.linearRampToValueAtTime(1500*mult,t+.4);o.frequency.linearRampToValueAtTime(700*mult,t+.8)}
+    o.connect(g);o.start(t0);o.stop(t0+2.45)}
+}catch{}}
+function chamar(fala){sirene();try{navigator.vibrate?.([800,200,800,200,800,200,800])}catch{}
+  if(fala)setTimeout(()=>falar(fala),2500)}
+function falaAviso(){const ps=avisos.map(id=>pedidos.find(p=>p.id===id)).filter(Boolean);
+  return ps.length?ps.map(p=>mesaTxt(p.mesa)).filter((v,i,a)=>a.indexOf(v)===i).join(', ')+(ps.length>1?': pedidos prontos para servir':': pedido pronto para servir'):''}
+// libera o som no primeiro toque em qualquer lugar (o navegador exige um toque antes de tocar áudio)
+addEventListener('pointerdown',audio,{capture:true});
 function notificar(p){try{if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
   const t='Pronto: '+mesaTxt(p.mesa),o={body:(p.itens||[]).map(i=>i.qtd+'× '+i.nome).join(', '),tag:p.id,requireInteraction:true,vibrate:[400,150,400],icon:'icon.svg',badge:'icon.svg'};
   swReg?swReg.showNotification(t,o):new Notification(t,o)}catch{}}
 function botaoNotif(){const b=$('#bNotif');b.hidden=!('Notification' in window)||Notification.permission!=='default'||modo==='cozinha'}
 $('#bNotif').addEventListener('click',async()=>{audio();try{await Notification.requestPermission()}catch{}botaoNotif();if(Notification.permission==='granted')toast('Avisos ativados neste aparelho')});
-setInterval(()=>{if(avisos.length&&modo!=='cozinha')chamar(2)},20000);
+setInterval(()=>{if(avisos.length&&modo!=='cozinha')chamar(falaAviso())},10000);
 function pedirLogin(msg){
   modal={tipo:'login'};
   $('#ov').innerHTML=`<form class="md" id="fLogin"><h2>Entrar no sistema</h2><p class="meta">Use a conta do restaurante. Cada aparelho só precisa entrar uma vez.</p>
@@ -593,14 +615,13 @@ async function carregarExemplo(b){if(!db||menu.length)return;b.disabled=true;try
 /* ===== FECHAR CONTA ===== */
 function abrirConta(m){
   const i=mesaInfo(m);if(!i.tk.length)return;
-  modal={tipo:'conta',mesa:m,serv:true,desc:0,pessoas:1,pays:[],busy:false};
+  modal={tipo:'conta',mesa:m,serv:false,desc:0,pessoas:1,pays:[],busy:false};
   const its={};for(const p of i.tk)for(const x of p.itens||[]){const k=x.nome+'|'+x.preco;its[k]=its[k]||{n:x.nome,q:0,v:0};its[k].q+=+x.qtd||0;its[k].v+=(+x.qtd||0)*(+x.preco||0)}
   modal.itens=Object.values(its);modal.sub=r2(i.total);modal.pend=i.tk.filter(p=>p.status!=='entregue').length;
   $('#ov').innerHTML=`<div class="md" role="dialog" aria-label="Fechar conta"><div class="row"><h2 class="sp">Conta · ${esc(mesaTxt(m))}</h2><button class="ghost" data-act="fecharModal" aria-label="Fechar">✕</button></div>
    ${modal.pend?`<p class="ob">${modal.pend} pedido${modal.pend>1?'s':''} ainda não servido${modal.pend>1?'s':''}.</p>`:''}
    <table class="bill">${modal.itens.map(x=>`<tr><td>${x.q}× ${esc(x.n)}</td><td>${brl(x.v)}</td></tr>`).join('')}</table>
    <div class="grid2">
-    <label class="tog"><input type="checkbox" id="kServ" checked> Serviço ${esc(cfg.servico??10)}%</label>
     <div><label class="lbl" for="kDesc">Desconto (R$)</label><input id="kDesc" inputmode="decimal" placeholder="0,00"></div>
     <div><label class="lbl" for="kPes">Pessoas</label><input id="kPes" type="number" min="1" value="1" inputmode="numeric"></div>
    </div>
@@ -612,7 +633,7 @@ function abrirConta(m){
    <div class="acts"><button class="ghost" data-act="copiarConta">Copiar conta</button><button class="dark" id="kOk" data-act="confirmarConta">Confirmar pagamento</button></div></div>`;
   $('#ov').hidden=false;contaCalc();
 }
-function contaTot(){const sub=modal.sub,serv=modal.serv?r2(sub*(+cfg.servico||0)/100):0,desc=Math.min(sub+serv,r2(modal.desc));return {sub,serv,desc,total:r2(sub+serv-desc)}}
+function contaTot(){const sub=modal.sub,serv=0,desc=Math.min(sub+serv,r2(modal.desc));return {sub,serv,desc,total:r2(sub+serv-desc)}}
 function contaCalc(){
   if(modal?.tipo!=='conta')return;const t=contaTot(),pes=Math.max(1,modal.pessoas|0);
   $('#kSum').innerHTML=`<tr><td>Subtotal</td><td>${brl(t.sub)}</td></tr>${t.serv?`<tr><td>Serviço</td><td>${brl(t.serv)}</td></tr>`:''}${t.desc?`<tr><td>Desconto</td><td>− ${brl(t.desc)}</td></tr>`:''}<tr class="t"><td>Total</td><td>${brl(t.total)}</td></tr>${pes>1?`<tr><td>Por pessoa (${pes})</td><td>${brl(t.total/pes)}</td></tr>`:''}`;
@@ -671,7 +692,7 @@ function renderGestao(){
   const pes=contas.reduce((s,c)=>s+(+c.pessoas||1),0);
   const tm=k=>{const l=ok.filter(p=>setorOf(p)===k&&p.prontoEm);return l.length?Math.round(l.reduce((s,p)=>s+(p.prontoEm-t0(p)),0)/l.length/60000)+' min':'–'};
   $('#gSub').textContent='Dia de trabalho desde '+new Date(curDay||dayStart()).toLocaleString('pt-BR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
-  $('#tiles').innerHTML=[[brl(rec),'recebido hoje','hl'],[brl(emAberto),`em aberto em ${abertas.length} mesa${abertas.length===1?'':'s'}`],[contas.length,'contas fechadas'],[brl(contas.length?rec/contas.length:0),'ticket médio por conta'],[brl(pes?rec/pes:0),'gasto médio por pessoa'],[brl(serv),'taxa de serviço'],[tm('cozinha'),'tempo médio da cozinha'],[tm('bar'),'tempo médio do bar']].map(([v,l,c])=>`<div class="tile ${c||''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#tiles').innerHTML=[[brl(rec),'recebido hoje','hl'],[brl(emAberto),`em aberto em ${abertas.length} mesa${abertas.length===1?'':'s'}`],[contas.length,'contas fechadas'],[brl(contas.length?rec/contas.length:0),'ticket médio por conta'],[brl(pes?rec/pes:0),'gasto médio por pessoa'],[tm('cozinha'),'tempo médio da cozinha'],[tm('bar'),'tempo médio do bar']].map(([v,l,c])=>`<div class="tile ${c||''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   const hrs={};const gs=new Set();for(const p of ok){const g=p.grupo||p.id;if(gs.has(g))continue;gs.add(g);const h=new Date(p.criadoEm).getHours();hrs[h]=(hrs[h]||0)+1}
   const hk=Object.keys(hrs).map(Number);const h0=hk.length?Math.min(...hk,11):11,h1=hk.length?Math.max(...hk,15):23,mx=Math.max(1,...Object.values(hrs));const H=[];for(let h=h0;h<=h1;h++)H.push(h);
   $('#hours').innerHTML=H.map(h=>`<div>${hrs[h]||''}<i style="height:${(hrs[h]||0)/mx*100}%"></i></div>`).join('');
@@ -685,7 +706,7 @@ function renderGestao(){
   bars('#garcons',Object.entries(gv).sort((a,b)=>b[1]-a[1]),brl);
   $('#abertas').innerHTML=abertas.length?abertas.map(([m,i])=>`<tr><td><b>${esc(mesaTxt(m))}</b>${i.conta?' <span class="tag">pediu conta</span>':''}</td><td>${dur(mins(i.desde))}</td><td>${esc(i.garcom)}</td><td class="r">${brl(i.total)}</td><td class="r"><button class="dark" data-act="fecharDe" data-id="${esc(m)}">Fechar conta</button></td></tr>`).join(''):'<tr><td colspan="5" class="meta">Nenhuma mesa aberta.</td></tr>';
   const cf=[...contas].sort((a,b)=>b.fechadoEm-a.fechadoEm);
-  $('#fechadas').innerHTML=cf.length?cf.map(c=>`<tr><td>${hora(c.fechadoEm)}</td><td>${esc(mesaTxt(c.mesa))}</td><td>${esc(c.pessoas||1)}</td><td>${(c.pagamentos||[]).map(p=>esc(p.forma)+' '+brl(p.valor)).join(' + ')}</td><td class="r">${brl(c.servico)}</td><td class="r"><b>${brl(c.total)}</b></td></tr>`).join(''):'<tr><td colspan="6" class="meta">Nenhuma conta fechada hoje.</td></tr>';
+  $('#fechadas').innerHTML=cf.length?cf.map(c=>`<tr><td>${hora(c.fechadoEm)}</td><td>${esc(mesaTxt(c.mesa))}</td><td>${esc(c.pessoas||1)}</td><td>${(c.pagamentos||[]).map(p=>esc(p.forma)+' '+brl(p.valor)).join(' + ')}</td><td class="r"><b>${brl(c.total)}</b></td></tr>`).join(''):'<tr><td colspan="5"class="meta">Nenhuma conta fechada hoje.</td></tr>';
 }
 
 /* ===== CARDÁPIO ===== */
@@ -693,7 +714,6 @@ let mDirty=false;
 function renderCardapio(){
   const ae=document.activeElement;
   if(ae!==$('#cfMesas'))$('#cfMesas').value=cfg.mesas??20;
-  if(ae!==$('#cfServ'))$('#cfServ').value=cfg.servico??10;
   $('#catList').innerHTML=cats().map(c=>`<option value="${esc(c)}">`).join('');
   if($('#mList').contains(ae)){mDirty=true;return}mDirty=false;
   $('#mList').innerHTML=menu.length?menu.map(i=>{const a=armed.get('del'+i.id)>Date.now();return `<div class="mrow" data-mid="${esc(i.id)}">
@@ -811,13 +831,13 @@ $('#novoItem').addEventListener('submit',async e=>{e.preventDefault();if(!db)ret
   const p=preco($('#niPreco').value);if(p==null){toast('Preço inválido');return}
   try{await db.collection('cardapio').add({nome:$('#niNome').value.trim(),categoria:$('#niCat').value.trim(),preco:p,setor:$('#niSetor').value,ativo:true,esgotado:false,ordem:Date.now()});
     $('#niNome').value='';$('#niPreco').value='';$('#niNome').focus();toast('Item adicionado')}catch(err){fail(err)}});
-async function salvaCfg(){if(!db)return;const n=Math.round(+$('#cfMesas').value),s=+String($('#cfServ').value).replace(',','.');
-  if(!(n>=1&&n<=99)){toast('Use de 1 a 99 mesas');return}if(!(s>=0&&s<=30)){toast('Serviço entre 0 e 30%');return}
-  try{await db.doc('config/geral').set({...cfg,mesas:n,servico:s});toast('Salvo')}catch(err){fail(err)}}
+async function salvaCfg(){if(!db)return;const n=Math.round(+$('#cfMesas').value);
+  if(!(n>=1&&n<=99)){toast('Use de 1 a 99 mesas');return}
+  try{await db.doc('config/geral').set({...cfg,mesas:n,servico:0});toast('Salvo')}catch(err){fail(err)}}
 $('#cfPin').addEventListener('change',async e=>{const pin=e.target.value.trim();if(!db)return;if(!/^\d{4,8}$/.test(pin)){toast('O PIN precisa ter de 4 a 8 números');return}
   try{await db.doc('config/geral').set({...cfg,pin});e.target.value='';toast('PIN do gerente alterado')}catch(err){fail(err)}});
-$('#cfMesas').addEventListener('change',salvaCfg);$('#cfServ').addEventListener('change',salvaCfg);
-$('#copiar').addEventListener('click',async()=>{const rows=[['Hora','Mesa','Pessoas','Pagamento','Subtotal','Serviço','Desconto','Total'],...[...contas].sort((a,b)=>a.fechadoEm-b.fechadoEm).map(c=>[hora(c.fechadoEm),mesaTxt(c.mesa),c.pessoas||1,(c.pagamentos||[]).map(p=>p.forma+' '+(+p.valor).toFixed(2)).join(' + '),(+c.subtotal||0).toFixed(2).replace('.',','),(+c.servico||0).toFixed(2).replace('.',','),(+c.desconto||0).toFixed(2).replace('.',','),(+c.total||0).toFixed(2).replace('.',',')])];
+$('#cfMesas').addEventListener('change',salvaCfg);
+$('#copiar').addEventListener('click',async()=>{const rows=[['Hora','Mesa','Pessoas','Pagamento','Subtotal','Desconto','Total'],...[...contas].sort((a,b)=>a.fechadoEm-b.fechadoEm).map(c=>[hora(c.fechadoEm),mesaTxt(c.mesa),c.pessoas||1,(c.pagamentos||[]).map(p=>p.forma+' '+(+p.valor).toFixed(2)).join(' + '),(+c.subtotal||0).toFixed(2).replace('.',','),(+c.desconto||0).toFixed(2).replace('.',','),(+c.total||0).toFixed(2).replace('.',',')])];
   try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));toast('Copiado. Cole no Excel ou Google Planilhas.')}catch{toast('Não foi possível copiar aqui')}});
 $('#limpar').addEventListener('click',async()=>{if(!db)return;const b=$('#limpar');if(!(armed.get('limpar')>Date.now())){armed.set('limpar',Date.now()+3500);b.textContent='Toque de novo para confirmar';b.className='warn';setTimeout(()=>{b.textContent='Apagar registros com mais de 60 dias';b.className='ghost'},3600);return}
   armed.delete('limpar');b.disabled=true;let n=0;const lim=Date.now()-60*864e5;
@@ -831,7 +851,7 @@ function alertas(){
       if(c==='novo'&&o!=='novo'&&o!=='preparo'&&(est==='tudo'||setorOf(p)===est))nov.push(p);
       if(o&&!o.startsWith('pronto')&&p.status==='pronto'&&meL&&String(p.garcom).toLowerCase()===meL)pr.push(p)}
     if(nov.length&&view==='cozinha'){if(somOn)beep(3);if(vozOn)falar(nov.map(p=>(p.urgente?'Urgente, ':'')+'novo pedido, '+mesaTxt(p.mesa)).join('. '))}
-    if(pr.length&&modo!=='cozinha'){for(const p of pr){if(!avisos.includes(p.id))avisos.push(p.id);notificar(p)}chamar(3);renderAviso()}}
+    if(pr.length&&modo!=='cozinha'){for(const p of pr){if(!avisos.includes(p.id))avisos.push(p.id);notificar(p)}renderAviso();chamar(falaAviso())}}
   prev=cur;
 }
 function sub(){
