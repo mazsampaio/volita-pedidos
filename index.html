@@ -864,7 +864,8 @@ function boot(){
   if(!conf||!conf.apiKey||/COLE/.test(conf.apiKey)){live(false,'Não configurado');note('Falta configurar o Firebase: siga o arquivo LEIA-ME.md e preencha firebase-config.js.');return}
   firebase.initializeApp(conf);
   const fdb=firebase.firestore();
-  fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  // Sem cache offline em disco: com várias abas/recargas ele travava o canal ao vivo.
+  try{indexedDB.databases?.().then(l=>l.filter(d=>/^firestore\//.test(d.name||'')).forEach(d=>indexedDB.deleteDatabase(d.name)))}catch{}
   const entrar=()=>firebase.auth().signInAnonymously().catch(e=>{console.error(e);live(false,'Sem conexão');note('Não foi possível conectar. Verifique a internet; tentando de novo…');setTimeout(entrar,8000)});
   firebase.auth().onAuthStateChanged(u=>{
     if(u){note('');if(!db)iniciarDados(fdb);if(view==='garcom'&&!me&&!modal)pedirNome()}
