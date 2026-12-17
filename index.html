@@ -767,9 +767,10 @@ function sub(){
   for(const u of unsubs)u();unsubs=[];curDay=dayStart();prev=null;clearTimeout(timer);
   timer=setTimeout(()=>{live(false,'Sem conexão');note(pedidos.length?'Sem conexão: os dados podem estar desatualizados.':'Não foi possível alcançar os dados ainda…')},10000);
   const err=()=>{clearTimeout(timer);live(false,'Desconectado');note('A conexão com os dados caiu. Recarregue a página.')};
-  unsubs.push(db.collection('pedidos').where('criadoEm','>=',curDay).onSnapshot(s=>{
+  unsubs.push(db.collection('pedidos').where('criadoEm','>=',curDay).onSnapshot({includeMetadataChanges:true},s=>{
     pedidos=s.docs.map(d=>({id:d.id,...d.data()}));
     if(!s.metadata.fromCache){clearTimeout(timer);note('');live(true,'Ao vivo');loaded=true;alertas()}
+    else if(loaded)live(false,'Sem internet');
     render()},err));
   unsubs.push(db.collection('contas').where('fechadoEm','>=',curDay).onSnapshot(s=>{contas=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='gestao')renderGestao()},err));
 }
