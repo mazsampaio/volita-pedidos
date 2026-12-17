@@ -45,6 +45,21 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)
 .top{background:var(--red);color:#fff;position:sticky;top:0;z-index:15}
 .top .in{max-width:1400px;margin:auto;display:flex;gap:6px 14px;align-items:center;padding:6px 16px;flex-wrap:wrap}
 .logo{font:800 26px/1 "Baloo 2",sans-serif}
+.mbtn{background:transparent;color:#fff;border:1.5px solid #ffffff88;min-height:36px;padding:4px 12px;font-size:13px;border-radius:999px;margin-left:auto}
+nav:not([hidden])+.mbtn{margin-left:0}
+.opc{display:flex;gap:12px;align-items:center;border:2px solid var(--line,#e6dfd8);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;min-height:54px}
+.opc input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--red)}
+.opc:has(input:checked){border-color:var(--red);background:#fff4f2}
+.aviso{position:fixed;inset:0;z-index:50;background:var(--grn);color:#fff;display:grid;place-items:center;padding:24px;text-align:center;animation:entra .25s ease-out}
+@keyframes entra{from{transform:scale(.96);opacity:0}}
+.aviso .box{max-width:520px;width:100%}
+.aviso small{font-weight:800;font-size:17px;opacity:.92}
+.aviso h2{font-size:clamp(44px,13vw,76px);margin:6px 0 4px}
+.aviso ul{list-style:none;padding:0;font-size:22px;font-weight:800;margin:14px 0 26px;line-height:1.35}
+.aviso ul span{display:block;font-size:16px;font-weight:700;opacity:.9}
+.aviso button{width:100%;min-height:62px;font-size:20px;margin-top:10px}
+.aviso .b1{background:#fff;color:#14743d}.aviso .b2{background:transparent;color:#fff;border:2px solid #ffffffaa}
+.aviso .mais{margin-top:14px;font-weight:800}
 .logo small{display:block;font:700 11px/1.2 "Nunito Sans",sans-serif;opacity:.85}
 .live{font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px;opacity:.95}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--mus)}
@@ -237,13 +252,14 @@ pre,.scroll{overflow-x:auto}
     <a href="#gestao" data-v="gestao">Gestão</a>
     <a href="#cardapio" data-v="cardapio">Cardápio</a>
   </nav>
+  <button class="mbtn" id="bModo">Modo</button>
 </div></header>
 <div id="note" role="status"></div>
 
 <!-- GARÇOM -->
 <section id="garcom" hidden><div class="wrap">
   <div id="scrMesas">
-    <div class="who"><div class="sp"><span class="meta">Garçom</span><br><b id="meNome">—</b></div><button class="ghost" id="trocar">Trocar</button></div>
+    <div class="who"><div class="sp"><span class="meta">Garçom</span><br><b id="meNome">—</b></div><button class="go" id="bNotif" hidden>Ativar avisos</button><button class="ghost" id="trocar">Trocar</button></div>
     <h1>Mesas</h1>
     <div class="legend"><span style="--c:var(--card)">Livre</span><span style="--c:var(--red)">Ocupada</span><span style="--c:var(--mus)">Na cozinha</span><span style="--c:var(--grn)">Pronto p/ servir</span><span style="--c:var(--ink)">Pediu a conta</span></div>
     <div class="mapa" id="mapa"></div>
@@ -345,6 +361,7 @@ pre,.scroll{overflow-x:auto}
   <div class="grid2" style="max-width:560px">
     <div><label class="lbl" for="cfMesas">Número de mesas</label><input id="cfMesas" type="number" min="1" max="99" inputmode="numeric"></div>
     <div><label class="lbl" for="cfServ">Taxa de serviço (%)</label><input id="cfServ" type="number" min="0" max="30" inputmode="decimal"></div>
+    <div><label class="lbl" for="cfPin">Trocar PIN do gerente</label><input id="cfPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Novo PIN"></div>
   </div>
   <h2>Adicionar item</h2>
   <form id="novoItem" class="mrow" style="border:0">
@@ -361,6 +378,7 @@ pre,.scroll{overflow-x:auto}
 </div></section>
 
 <div id="ov" class="ov" hidden></div>
+<div id="aviso" class="aviso" hidden></div>
 <div id="toast" role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -420,7 +438,10 @@ function beep(n=2){if(!actx)return;try{for(let i=0;i<n;i++){const o=actx.createO
 function falar(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u)}catch{}}
 
 /* rotas */
-function go(v){if(!VIEWS.includes(v))v=store.get('view','garcom');if(!VIEWS.includes(v))v='garcom';view=v;store.set('view',v);
+const MODOS={garcom:{n:'Celular do garçom',c:'Garçom',v:['garcom']},cozinha:{n:'Tablet da cozinha e bar',c:'Cozinha',v:['cozinha']},completo:{n:'Gerente (todas as telas)',c:'Gerente',v:VIEWS}};
+let modo=store.get('modo','garcom');if(!MODOS[modo])modo='garcom';
+function aplicaModo(){const ok=MODOS[modo].v;document.querySelectorAll('nav a').forEach(a=>a.hidden=!ok.includes(a.dataset.v));$('nav').hidden=ok.length<2;$('#bModo').textContent='Modo: '+MODOS[modo].c}
+function go(v){const ok=MODOS[modo].v;if(!ok.includes(v))v=store.get('view','garcom');if(!ok.includes(v))v=ok[0];view=v;store.set('view',v);
   for(const x of VIEWS)$('#'+x).hidden=x!==v;
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v));
   if(v==='garcom'&&!me&&db&&!modal)pedirNome();
@@ -514,6 +535,49 @@ function pedirNome(){
 }
 function fecharModal(){modal=null;$('#ov').hidden=true;$('#ov').innerHTML=''}
 function salvaSt(){store.set('st',{cart:st.cart,mesa:st.mesa,obs:st.obs,urg:st.urg,seg:st.seg,scr:st.scr})}
+
+/* ===== MODO DO APARELHO ===== */
+function abrirModo(){
+  if(!db){toast('Aguarde conectar aos dados');return}
+  const temPin=!!cfg.pin;modal={tipo:'modo'};
+  $('#ov').innerHTML=`<form class="md" id="fModo"><div class="row"><h2 class="sp">Modo deste aparelho</h2><button type="button" class="ghost" data-act="fecharModal" aria-label="Fechar">✕</button></div>
+   <p class="meta">No modo garçom só aparece a tela de pedidos. Cozinha e gerente pedem o PIN.</p>
+   <div class="pays" style="margin:10px 0">${Object.entries(MODOS).map(([k,m])=>`<label class="opc"><input type="radio" name="modo" value="${k}" ${k===modo?'checked':''}> ${esc(m.n)}</label>`).join('')}</div>
+   <label class="lbl" for="inPin">${temPin?'PIN do gerente':'Crie o PIN do gerente (4 a 8 números)'}</label>
+   <input id="inPin" type="password" inputmode="numeric" autocomplete="off">
+   ${temPin?'':'<p class="meta">Guarde esse número: ele libera a cozinha e a gestão nos aparelhos.</p>'}
+   <button class="pri" style="width:100%;margin-top:12px">Aplicar</button></form>`;
+  $('#ov').hidden=false;
+}
+async function aplicarModoForm(){
+  const novo=document.querySelector('#fModo input[name=modo]:checked')?.value||'garcom',pin=$('#inPin').value.trim();
+  if(novo!=='garcom'&&novo!==modo){
+    if(cfg.pin){if(pin!==String(cfg.pin)){toast('PIN incorreto');$('#inPin').select();return}}
+    else{if(!/^\d{4,8}$/.test(pin)){toast('O PIN precisa ter de 4 a 8 números');return}
+      try{await db.doc('config/geral').set({...cfg,pin})}catch(e){fail(e);return}}
+  }
+  modo=novo;store.set('modo',modo);fecharModal();aplicaModo();go(MODOS[modo].v[0]);toast('Este aparelho agora é: '+MODOS[modo].n);
+}
+
+/* ===== AVISO DE PRATO PRONTO ===== */
+let avisos=[],swReg=null;
+function renderAviso(){
+  avisos=avisos.filter(id=>pedidos.some(p=>p.id===id&&p.status==='pronto'));
+  const el=$('#aviso');if(!avisos.length||modo==='cozinha'){el.hidden=true;el.innerHTML='';return}
+  const p=pedidos.find(x=>x.id===avisos[0]),id=esc(p.id);
+  el.innerHTML=`<div class="box" role="alertdialog" aria-label="Pedido pronto para servir"><small>Pronto para servir · ${SET[setorOf(p)]}</small><h2>${esc(mesaTxt(p.mesa))}</h2>
+   <ul>${(p.itens||[]).map(i=>`<li>${esc(i.qtd)}× ${esc(i.nome)}${i.obs?`<span>${esc(i.obs)}</span>`:''}</li>`).join('')}</ul>
+   <button class="b1" data-act="avServido" data-id="${id}">Já servi na mesa</button><button class="b2" data-act="avOk" data-id="${id}">Vou buscar agora</button>
+   ${avisos.length>1?`<div class="mais">Mais ${avisos.length-1} pedido${avisos.length>2?'s':''} pronto${avisos.length>2?'s':''} esperando</div>`:''}</div>`;
+  el.hidden=false;
+}
+function chamar(n=3){beep(n);try{navigator.vibrate?.([400,150,400,150,400])}catch{}}
+function notificar(p){try{if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
+  const t='Pronto: '+mesaTxt(p.mesa),o={body:(p.itens||[]).map(i=>i.qtd+'× '+i.nome).join(', '),tag:p.id,requireInteraction:true,vibrate:[400,150,400],icon:'icon.svg',badge:'icon.svg'};
+  swReg?swReg.showNotification(t,o):new Notification(t,o)}catch{}}
+function botaoNotif(){const b=$('#bNotif');b.hidden=!('Notification' in window)||Notification.permission!=='default'||modo==='cozinha'}
+$('#bNotif').addEventListener('click',async()=>{audio();try{await Notification.requestPermission()}catch{}botaoNotif();if(Notification.permission==='granted')toast('Avisos ativados neste aparelho')});
+setInterval(()=>{if(avisos.length&&modo!=='cozinha')chamar(2)},20000);
 function pedirLogin(msg){
   modal={tipo:'login'};
   $('#ov').innerHTML=`<form class="md" id="fLogin"><h2>Entrar no sistema</h2><p class="meta">Use a conta do restaurante. Cada aparelho só precisa entrar uma vez.</p>
@@ -647,6 +711,7 @@ function render(){
   if(view==='cozinha')renderCozinha();
   if(view==='gestao')renderGestao();
   if(view==='cardapio')renderCardapio();
+  renderAviso();botaoNotif();
 }
 
 /* ===== AÇÕES ===== */
@@ -688,12 +753,15 @@ document.addEventListener('click',async e=>{
   else if(a==='est'){est=id;store.set('est',id);renderCozinha()}
   else if(a==='chk'){const p=pedidos.find(x=>x.id===id);if(!p)return;const i=+b.dataset.i,f=new Set(p.feitos||[]);f.has(i)?f.delete(i):f.add(i);const patch={feitos:[...f].sort((x,y)=>x-y)};if(p.status==='novo'){patch.status='preparo';patch.iniciadoEm=Date.now()}upd(id,patch)}
   else if(a==='esg'){const m=menu.find(x=>x.id===id);if(!m||!db)return;b.disabled=true;try{await db.doc('cardapio/'+id).update({esgotado:!m.esgotado});toast(m.nome+(m.esgotado?' voltou ao cardápio':' esgotado'))}catch(err){fail(err)}}
+  else if(a==='avServido'){avisos=avisos.filter(x=>x!==id);setStatus(id,'entregue');renderAviso()}
+  else if(a==='avOk'){avisos=avisos.filter(x=>x!==id);renderAviso()}
   else if(a==='exemplo')carregarExemplo(b);
   else if(a==='sair'){if(arm('sair')){try{await firebase.auth().signOut()}catch{}location.reload()}else{b.textContent='Toque de novo para sair'}}
   else if(a==='del'){if(arm('del'+id)){try{await db.doc('cardapio/'+id).delete();toast('Item excluído')}catch(err){fail(err)}}}
 });
 $('#ov').addEventListener('click',e=>{if(e.target===$('#ov')&&modal?.tipo==='conta')fecharModal()});
 $('#ov').addEventListener('submit',async e=>{e.preventDefault();
+  if(modal?.tipo==='modo'){aplicarModoForm();return}
   if(modal?.tipo==='login'){const b=$('#lgOk');b.disabled=true;b.textContent='Entrando…';
     try{await firebase.auth().signInWithEmailAndPassword($('#lgEmail').value.trim(),$('#lgSenha').value)}
     catch(err){pedirLogin(/invalid|wrong|not-found|credential/.test(err?.code||'')?'E-mail ou senha incorretos.':err?.code==='auth/too-many-requests'?'Muitas tentativas. Espere um pouco.':'Não foi possível entrar. Verifique a internet.')}return}
@@ -704,6 +772,7 @@ $('#ov').addEventListener('input',e=>{if(modal?.tipo!=='conta')return;const t=e.
 $('#ov').addEventListener('change',e=>{if(e.target.id==='kServ'){modal.serv=e.target.checked;contaCalc()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.tipo==='conta')fecharModal()});
 $('#trocar').addEventListener('click',pedirNome);
+$('#bModo').addEventListener('click',abrirModo);
 $('#todos').addEventListener('change',renderProntos);
 $('#busca').addEventListener('input',e=>{st.q=e.target.value;renderItens()});
 $('#lines').addEventListener('input',e=>{const i=e.target.dataset.obs;if(i!=null&&st.cart[i])st.cart[i].obs=e.target.value});
@@ -745,6 +814,8 @@ $('#novoItem').addEventListener('submit',async e=>{e.preventDefault();if(!db)ret
 async function salvaCfg(){if(!db)return;const n=Math.round(+$('#cfMesas').value),s=+String($('#cfServ').value).replace(',','.');
   if(!(n>=1&&n<=99)){toast('Use de 1 a 99 mesas');return}if(!(s>=0&&s<=30)){toast('Serviço entre 0 e 30%');return}
   try{await db.doc('config/geral').set({...cfg,mesas:n,servico:s});toast('Salvo')}catch(err){fail(err)}}
+$('#cfPin').addEventListener('change',async e=>{const pin=e.target.value.trim();if(!db)return;if(!/^\d{4,8}$/.test(pin)){toast('O PIN precisa ter de 4 a 8 números');return}
+  try{await db.doc('config/geral').set({...cfg,pin});e.target.value='';toast('PIN do gerente alterado')}catch(err){fail(err)}});
 $('#cfMesas').addEventListener('change',salvaCfg);$('#cfServ').addEventListener('change',salvaCfg);
 $('#copiar').addEventListener('click',async()=>{const rows=[['Hora','Mesa','Pessoas','Pagamento','Subtotal','Serviço','Desconto','Total'],...[...contas].sort((a,b)=>a.fechadoEm-b.fechadoEm).map(c=>[hora(c.fechadoEm),mesaTxt(c.mesa),c.pessoas||1,(c.pagamentos||[]).map(p=>p.forma+' '+(+p.valor).toFixed(2)).join(' + '),(+c.subtotal||0).toFixed(2).replace('.',','),(+c.servico||0).toFixed(2).replace('.',','),(+c.desconto||0).toFixed(2).replace('.',','),(+c.total||0).toFixed(2).replace('.',',')])];
   try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));toast('Copiado. Cole no Excel ou Google Planilhas.')}catch{toast('Não foi possível copiar aqui')}});
@@ -755,12 +826,12 @@ $('#limpar').addEventListener('click',async()=>{if(!db)return;const b=$('#limpar
 /* ===== DADOS ===== */
 function alertas(){
   const cur=new Map(pedidos.map(p=>[p.id,p.status+(p.segurar?'h':'')]));
-  if(prev){let nov=[],pr=0;const meL=me.toLowerCase();
+  if(prev){let nov=[],pr=[];const meL=me.toLowerCase();
     for(const p of pedidos){const o=prev.get(p.id),c=cur.get(p.id);
       if(c==='novo'&&o!=='novo'&&o!=='preparo'&&(est==='tudo'||setorOf(p)===est))nov.push(p);
-      if(o&&!o.startsWith('pronto')&&p.status==='pronto'&&String(p.garcom).toLowerCase()===meL)pr++}
+      if(o&&!o.startsWith('pronto')&&p.status==='pronto'&&meL&&String(p.garcom).toLowerCase()===meL)pr.push(p)}
     if(nov.length&&view==='cozinha'){if(somOn)beep(3);if(vozOn)falar(nov.map(p=>(p.urgente?'Urgente, ':'')+'novo pedido, '+mesaTxt(p.mesa)).join('. '))}
-    if(pr&&view==='garcom'){beep(2);try{navigator.vibrate?.([200,100,200])}catch{}toast(pr>1?pr+' pedidos prontos para servir!':'Pedido pronto para servir!')}}
+    if(pr.length&&modo!=='cozinha'){for(const p of pr){if(!avisos.includes(p.id))avisos.push(p.id);notificar(p)}chamar(3);renderAviso()}}
   prev=cur;
 }
 function sub(){
@@ -783,6 +854,8 @@ function iniciarDados(fdb){
 function boot(){
   const d=store.get('st',null);if(d&&Array.isArray(d.cart))Object.assign(st,d);
   $('#obsGeral').value=st.obs||'';
+  aplicaModo();
+  try{navigator.serviceWorker?.register('sw.js').then(r=>swReg=r).catch(()=>{})}catch{}
   go(location.hash.slice(1));scr(st.scr==='comp'&&st.mesa==null?'mesas':st.scr||'mesas');
   setInterval(()=>{if(db&&dayStart()!==curDay)sub();if(!modal&&!document.activeElement?.matches('input,textarea,select'))render()},15000);
   addEventListener('offline',()=>live(false,'Sem internet'));addEventListener('online',()=>live(true,'Ao vivo'));

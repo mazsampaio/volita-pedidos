@@ -50,9 +50,16 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 ## 6. Primeiro uso
 
 1. Abra o endereço e digite seu nome (fica salvo no aparelho).
-2. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina número de mesas e taxa de serviço.
-3. **Celular do garçom:** abra o endereço → menu do navegador → **Adicionar à tela inicial**. Fica como um app.
-4. **Tablet da cozinha:** abra na aba **Cozinha e bar**, escolha a estação, toque em **Som**, **Anunciar em voz** e **Tela cheia** (a tela fica sempre ligada).
+   Todo aparelho começa no **modo garçom**: só a tela de pedidos, sem Cozinha, Gestão e Cardápio.
+2. No aparelho do dono, toque em **Modo** (canto de cima) → **Gerente** e crie o **PIN do gerente** (4 a 8 números).
+   No tablet da cozinha, toque em **Modo** → **Tablet da cozinha e bar** e digite o PIN.
+   O PIN pode ser trocado em **Cardápio → Trocar PIN do gerente**.
+3. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina número de mesas e taxa de serviço.
+4. **Celular do garçom:** abra o endereço → menu do navegador → **Adicionar à tela inicial**. Fica como um app.
+   Toque em **Ativar avisos** e permita as notificações.
+   Quando a cozinha marca **Pronto**, o celular apita, vibra e mostra a mesa e os pratos na tela inteira.
+   O aviso só sai quando o garçom toca em **Já servi na mesa** ou **Vou buscar agora**; enquanto não servir, o celular volta a apitar a cada 20 segundos.
+5. **Tablet da cozinha:** abra na aba **Cozinha e bar**, escolha a estação, toque em **Som**, **Anunciar em voz** e **Tela cheia** (a tela fica sempre ligada).
    Se tiver um tablet no bar, deixe nele a estação **Bar**: as bebidas vão só para lá.
 
 ---
