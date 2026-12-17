@@ -384,7 +384,7 @@ pre,.scroll{overflow-x:auto}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=2"></script>
+<script src="firebase-config.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -859,7 +859,9 @@ function boot(){
   go(location.hash.slice(1));scr(st.scr==='comp'&&st.mesa==null?'mesas':st.scr||'mesas');
   setInterval(()=>{if(db&&dayStart()!==curDay)sub();if(!modal&&!document.activeElement?.matches('input,textarea,select'))render()},15000);
   addEventListener('offline',()=>live(false,'Sem internet'));addEventListener('online',()=>live(true,'Ao vivo'));
-  const conf=window.FIREBASE_CONFIG;
+  // Configuração embutida: não depende do firebase-config.js (que o navegador podia guardar velho).
+  const EMB={apiKey:"AIzaSyB9DYO-Wpu6TeTO43scM3B7spdUzuTG_Vw",authDomain:"restaurante-lita.firebaseapp.com",projectId:"restaurante-lita",storageBucket:"restaurante-lita.firebasestorage.app",messagingSenderId:"151851101",appId:"1:151851101:web:267596eea4406aaa1cbdb4"};
+  const fc=window.FIREBASE_CONFIG,conf=fc&&fc.apiKey&&!/COLE/.test(fc.apiKey)?fc:EMB;
   if(!window.firebase){live(false,'Offline');note('Não foi possível carregar o Firebase. Verifique a internet.');return}
   if(!conf||!conf.apiKey||/COLE/.test(conf.apiKey)){live(false,'Não configurado');note('Falta configurar o Firebase: siga o arquivo LEIA-ME.md e preencha firebase-config.js.');return}
   firebase.initializeApp(conf);
