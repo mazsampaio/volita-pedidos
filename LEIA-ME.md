@@ -1,0 +1,88 @@
+# Vó Lita – Sistema de pedidos
+
+O garçom lança o pedido no celular e ele aparece na hora no tablet da cozinha ou do bar.
+O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (grátis no plano Spark).
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | O sistema inteiro |
+| `firebase-config.js` | A configuração do seu Firebase (você preenche) |
+| `firestore.rules` | As regras de segurança (você cola no Firebase) |
+| `manifest.webmanifest`, `icon.svg` | Ícone para "Adicionar à tela inicial" |
+
+---
+
+## 1. Criar o projeto no Firebase (5 min)
+
+1. Entre em https://console.firebase.google.com com uma conta Google.
+2. Clique em **Adicionar projeto**, dê o nome `vo-lita-pedidos` e conclua. Pode desligar o Google Analytics.
+
+## 2. Ligar o banco de dados (Firestore)
+
+1. No menu, vá em **Build → Firestore Database → Criar banco de dados**.
+2. Escolha o local **southamerica-east1 (São Paulo)**.
+3. Escolha **Iniciar no modo de produção**.
+4. Abra a aba **Regras**, apague tudo, cole o conteúdo do arquivo `firestore.rules` e clique em **Publicar**.
+
+## 3. Pegar a configuração
+
+1. Clique na engrenagem → **Configurações do projeto**.
+2. Em "Seus apps", clique no ícone **`</>`** (Web), dê um apelido e registre. **Não** marque Firebase Hosting.
+3. Vai aparecer um bloco `const firebaseConfig = { ... }`. Copie os valores para o arquivo `firebase-config.js`, trocando os de exemplo.
+
+## 4. Criar a conta do restaurante (login)
+
+1. Vá em **Build → Authentication → Vamos começar**.
+2. Em **Método de login**, ative **E-mail/senha**.
+3. Na aba **Usuários**, clique em **Adicionar usuário** e crie, por exemplo, `pedidos@volita.com` com uma senha forte.
+   Todos os aparelhos do restaurante entram com essa conta. Só quem tem a senha vê ou altera pedidos.
+
+## 5. Publicar no GitHub Pages
+
+1. Crie um repositório no GitHub (ex.: `volita-pedidos`).
+2. Envie todos os arquivos desta pasta (**Add file → Upload files**).
+3. Vá em **Settings → Pages**, em "Source" escolha **Deploy from a branch**, branch **main**, pasta **/ (root)**, e salve.
+4. Em 1 ou 2 minutos o endereço aparece, algo como `https://seu-usuario.github.io/volita-pedidos/`.
+5. No Firebase, em **Authentication → Configurações → Domínios autorizados**, adicione `seu-usuario.github.io`.
+
+## 6. Primeiro uso
+
+1. Abra o endereço, entre com a conta do restaurante.
+2. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina número de mesas e taxa de serviço.
+3. **Celular do garçom:** abra o endereço → menu do navegador → **Adicionar à tela inicial**. Fica como um app.
+4. **Tablet da cozinha:** abra na aba **Cozinha e bar**, escolha a estação, toque em **Som**, **Anunciar em voz** e **Tela cheia** (a tela fica sempre ligada).
+   Se tiver um tablet no bar, deixe nele a estação **Bar**: as bebidas vão só para lá.
+
+---
+
+## Como funciona no dia a dia
+
+**Garçom**
+- **Mapa de mesas** com cores: livre, ocupada, na cozinha, pronto para servir (verde piscando) e pediu a conta.
+- Toca na mesa → **Adicionar itens** → busca ou categorias → observações rápidas (sem cebola, ao ponto, sem gelo…) → Enviar.
+- Pratos vão para a cozinha e bebidas para o bar, automaticamente.
+- **Urgente** passa o pedido na frente. **Segurar** deixa o prato principal esperando até o garçom tocar em **Liberar**.
+- **Repetir** lança de novo uma rodada igual.
+- Quando fica pronto, o celular apita e vibra. A aba **Para servir** mostra o que buscar.
+- **Fechar conta**: taxa de serviço, desconto, divisão por pessoa, vários pagamentos (Pix, crédito, débito, dinheiro com troco) e **Copiar conta** para mandar no WhatsApp.
+
+**Cozinha / Bar**
+- Fila na ordem de chegada, com urgentes primeiro e tempo correndo (laranja a partir de 15 min, vermelho a partir de 25).
+- Toque em cada item para riscar o que já saiu. **Pronto** avisa o garçom.
+- **Produzir agora**: soma o que falta fazer (ex.: 5× Feijoada) para preparar em lote.
+- **Esgotar itens**: o prato some na hora do celular dos garçons.
+- **Desfazer** se marcou pronto por engano.
+
+**Gestão**
+- Recebido no dia, valor em aberto, ticket médio, gasto por pessoa, taxa de serviço e tempo médio de cozinha e bar.
+- Pedidos por hora, formas de pagamento, mais vendidos e vendas por garçom.
+- **Copiar planilha** das contas fechadas para colar no Excel ou Google Planilhas.
+
+O "dia" do sistema vira às 5h da manhã, para não cortar o movimento da madrugada.
+
+## Custos
+
+O plano gratuito do Firebase permite 50 mil leituras e 20 mil gravações por dia, o que dá para um restaurante movimentado.
+Em **Gestão → Manutenção**, apague de vez em quando os registros com mais de 60 dias.
