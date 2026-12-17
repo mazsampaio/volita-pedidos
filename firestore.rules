@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Só quem entrou com a conta do restaurante lê e grava.
+    // Qualquer aparelho que abriu o site (login anônimo automático) lê e grava.
     match /{colecao}/{id} {
       allow read, write: if request.auth != null
         && colecao in ['pedidos', 'contas', 'cardapio', 'mesas', 'config'];

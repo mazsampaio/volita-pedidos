@@ -346,7 +346,6 @@ pre,.scroll{overflow-x:auto}
     <div><label class="lbl" for="cfMesas">Número de mesas</label><input id="cfMesas" type="number" min="1" max="99" inputmode="numeric"></div>
     <div><label class="lbl" for="cfServ">Taxa de serviço (%)</label><input id="cfServ" type="number" min="0" max="30" inputmode="decimal"></div>
   </div>
-  <p><button class="ghost" data-act="sair">Sair deste aparelho</button></p>
   <h2>Adicionar item</h2>
   <form id="novoItem" class="mrow" style="border:0">
     <input class="nm" id="niNome" placeholder="Nome" required aria-label="Nome do item">
@@ -392,7 +391,7 @@ const busy=new Set(),armed=new Map();
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
 function note(t){$('#note').textContent=t}
 function live(on,t){const l=$('#live');l.classList.toggle('on',on);l.lastElementChild.textContent=t}
-function fail(e){console.error(e);toast(e?.code==='permission-denied'?'Sem permissão. Entre de novo com a conta do restaurante.':e?.code==='resource-exhausted'?'Limite gratuito do Firebase atingido hoje.':'Não foi possível salvar. Verifique a internet e tente de novo.')}
+function fail(e){console.error(e);toast(e?.code==='permission-denied'?'Sem permissão no banco. Recarregue a página.':e?.code==='resource-exhausted'?'Limite gratuito do Firebase atingido hoje.':'Não foi possível salvar. Verifique a internet e tente de novo.')}
 function dayStart(){const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);d.setHours(5,0,0,0);return d.getTime()}
 function mins(ts){return Math.max(0,Math.floor((Date.now()-(ts||Date.now()))/60000))}
 function dur(m){return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')}
@@ -792,9 +791,10 @@ function boot(){
   firebase.initializeApp(conf);
   const fdb=firebase.firestore();
   fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+  const entrar=()=>firebase.auth().signInAnonymously().catch(e=>{console.error(e);live(false,'Sem conexão');note('Não foi possível conectar. Verifique a internet; tentando de novo…');setTimeout(entrar,8000)});
   firebase.auth().onAuthStateChanged(u=>{
-    if(u){if(modal?.tipo==='login')fecharModal();if(!db)iniciarDados(fdb);if(view==='garcom'&&!me)pedirNome()}
-    else{live(false,'Entrar');pedirLogin()}
+    if(u){note('');if(!db)iniciarDados(fdb);if(view==='garcom'&&!me&&!modal)pedirNome()}
+    else{live(false,'Conectando');entrar()}
   });
 }
 boot();

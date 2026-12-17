@@ -9,7 +9,7 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 |---|---|
 | `index.html` | O sistema inteiro |
 | `firebase-config.js` | A configuração do seu Firebase (você preenche) |
-| `firestore.rules` | As regras de segurança (você cola no Firebase) |
+| `firestore.rules` | As regras do banco (já coladas no Firebase) |
 | `manifest.webmanifest`, `icon.svg` | Ícone para "Adicionar à tela inicial" |
 
 ---
@@ -32,12 +32,12 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 2. Em "Seus apps", clique no ícone **`</>`** (Web), dê um apelido e registre. **Não** marque Firebase Hosting.
 3. Vai aparecer um bloco `const firebaseConfig = { ... }`. Copie os valores para o arquivo `firebase-config.js`, trocando os de exemplo.
 
-## 4. Criar a conta do restaurante (login)
+## 4. Ativar o acesso sem conta
 
 1. Vá em **Build → Authentication → Vamos começar**.
-2. Em **Método de login**, ative **E-mail/senha**.
-3. Na aba **Usuários**, clique em **Adicionar usuário** e crie, por exemplo, `pedidos@volita.com` com uma senha forte.
-   Todos os aparelhos do restaurante entram com essa conta. Só quem tem a senha vê ou altera pedidos.
+2. Em **Método de login**, ative **Anônimo**.
+   O sistema entra sozinho em cada aparelho, sem e-mail nem senha.
+   Atenção: quem tiver o endereço do site consegue usar o sistema. Compartilhe o link só com a família.
 
 ## 5. Publicar no GitHub Pages
 
@@ -49,7 +49,7 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 
 ## 6. Primeiro uso
 
-1. Abra o endereço, entre com a conta do restaurante.
+1. Abra o endereço e digite seu nome (fica salvo no aparelho).
 2. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina número de mesas e taxa de serviço.
 3. **Celular do garçom:** abra o endereço → menu do navegador → **Adicionar à tela inicial**. Fica como um app.
 4. **Tablet da cozinha:** abra na aba **Cozinha e bar**, escolha a estação, toque em **Som**, **Anunciar em voz** e **Tela cheia** (a tela fica sempre ligada).
