@@ -59,7 +59,8 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
    Toque em **Ativar avisos** e permita as notificações.
    Quando a cozinha marca **Pronto**, o celular apita, vibra e mostra a mesa e os pratos na tela inteira.
    O aviso só sai quando o garçom toca em **Já servi na mesa** ou **Vou buscar agora**; enquanto não servir, o celular volta a apitar a cada 20 segundos.
-5. **Tablet da cozinha:** abra na aba **Cozinha e bar**, escolha a estação, toque em **Som**, **Anunciar em voz** e **Tela cheia** (a tela fica sempre ligada).
+5. **Tablet ou celular da cozinha:** abra na aba **Cozinha e bar**, escolha a estação e toque na faixa amarela **Toque aqui para ligar o som** (o celular só libera som depois de um toque). Som e voz já vêm ligados. Toque em **Tela cheia** (a tela fica sempre ligada). Deixe o aparelho fora do modo silencioso.
+   Cada pedido tem só um botão: **✓ PRONTO**. Errou? Use **Desfazer** em "Prontos esperando garçom".
    Se tiver um tablet no bar, deixe nele a estação **Bar**: as bebidas vão só para lá.
 
 ---

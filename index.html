@@ -18,7 +18,20 @@
 --bg:light-dark(#ffffff,#141011);--ink:light-dark(#241a17,#f4ece8);--mut:light-dark(#6d605b,#b5a8a3);
 --card:light-dark(#f6f1ed,#211a1b);--line:light-dark(#e5dbd4,#3a3032);--soft:light-dark(#fdf3f2,#2a1a1a);
 --red:#b3261e;--red2:light-dark(#9c1f18,#ef6a60);--mus:#f2b705;--blue:#2f6fdb;--grn:#1f9d55;--grn2:light-dark(#e6f6ed,#16281e);
---kbg:#141012;--kcard:#211a1c;--kline:#3a2f32;--kink:#f6eeea;--kmut:#b3a6a1}
+--kbg:#141012;--kcard:#211a1c;--kline:#3a2f32;--kink:#f6eeea;--kmut:#b3a6a1;
+--sh1:0 1px 2px #2a14100f,0 2px 8px #2a14100a;--sh2:0 2px 4px #2a141012,0 10px 30px #2a141014}
+/* retoques gerais */
+.top{background:linear-gradient(135deg,#c62d22,#9c1f18)!important;box-shadow:0 2px 12px #6b0f0a33}
+.mesa{box-shadow:var(--sh1);transition:transform .1s}
+.mesa:active,.item:active{transform:scale(.97)}
+.mesa.livre{background:var(--bg);border-color:var(--line)}
+.item{box-shadow:var(--sh1);border-radius:14px}
+.tk{box-shadow:var(--sh1)}
+.tile{box-shadow:var(--sh1)}
+.tile.hl{background:linear-gradient(135deg,#c62d22,#9c1f18)!important}
+.md{box-shadow:0 20px 60px #0005}
+.pri{box-shadow:0 3px 0 #7c1712}.go{box-shadow:0 3px 0 #136b39}
+.pri:active,.go:active{transform:translateY(2px);box-shadow:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -204,9 +217,14 @@ section[hidden],[hidden]{display:none!important}
 .kc li.ok button{color:var(--kmut);text-decoration:line-through}
 .kc li.ok b{color:var(--grn)}
 .kc .kob{margin:0 12px 8px;color:#ffb3ab;background:#3a1d1d;border-radius:10px;padding:8px 10px;font-weight:700}
-.kc .kact{padding:0 12px 12px;display:flex;gap:8px}
-.kc .kact button{flex:1;font-size:18px;min-height:54px}
-.kc.all .kact .go{box-shadow:0 0 0 3px #7dffa9}
+.ksomav{width:100%;min-height:64px;margin-bottom:12px;background:var(--mus);color:#241a17;font-size:20px;border-radius:14px;animation:pulse 1.4s ease-in-out infinite}
+.kc .kact{padding:4px 12px 12px;display:flex}
+.kpronto{flex:1;background:var(--grn);color:#fff;font:800 24px/1 "Baloo 2",sans-serif;letter-spacing:.04em;min-height:68px;border-radius:14px;box-shadow:0 4px 0 #136b39;transition:transform .08s}
+.kpronto:active{transform:translateY(3px);box-shadow:0 1px 0 #136b39}
+.kc.all .kpronto{box-shadow:0 4px 0 #136b39,0 0 0 4px #7dffa9;animation:pulse 1.4s ease-in-out infinite}
+.kc{box-shadow:0 6px 18px #0006}
+.kstat span{background:var(--kcard);border:1.5px solid var(--kline);border-radius:12px;padding:6px 12px}
+.kstat .ks1 b{color:var(--mus)}.kstat .ks2 b{color:#7dffa9}
 .kside{display:grid;gap:12px}
 .kbox{background:var(--kcard);border:1.5px solid var(--kline);border-radius:16px;padding:12px 14px}
 .kbox h2{margin:0 0 8px;font-size:20px}
@@ -238,10 +256,44 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertic
 th{color:var(--mut);font-size:13px}
 td.r,th.r{text-align:right}
 /* cardápio */
-.mrow{display:grid;grid-template-columns:2fr 1.2fr 7em 8em auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.mrow label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px;white-space:nowrap}
-.mhead{color:var(--mut);font-size:13px;font-weight:700;border:0;padding-bottom:0}
-@media(max-width:760px){.mrow{grid-template-columns:1fr 1fr}.mrow .nm{grid-column:1/-1}.mhead{display:none}}
+.addcard{background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:18px;margin-top:22px;max-width:760px;box-shadow:var(--sh2)}
+.addcard h2{margin:0 0 12px}
+.addgrid{display:grid;grid-template-columns:1fr 11em;gap:10px;margin-bottom:12px}
+@media(max-width:520px){.addgrid{grid-template-columns:1fr}}
+.addcard input{min-height:50px;font-size:17px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.money:focus-within{outline:3px solid var(--mus);outline-offset:2px}
+.money span{padding:0 4px 0 12px;font-weight:800;color:var(--mut)}
+.money input{border:0;outline:0;padding-left:4px;font-weight:800}
+.money.sm{width:9.5em;flex:none}.money.sm input{min-height:42px;font-size:17px;text-align:right;padding-right:10px}
+.catpick{display:flex;gap:6px;flex-wrap:wrap}
+.catpick button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;padding:6px 14px}
+.catpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.setpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px}
+.setpick button{min-height:58px;border:2px solid var(--line);background:var(--bg);font-size:17px;display:flex;gap:8px;align-items:center;justify-content:center}
+.setpick button span{font-size:24px}
+.setpick button[aria-pressed=true]{border-color:var(--red);background:var(--soft);color:var(--red2)}
+.addbtn{width:100%;min-height:58px;font-size:18px;margin-top:16px;border-radius:14px}
+.mgrp{margin-top:18px}
+.mgrp h3{font-size:20px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.mgrp h3 span{font:800 13px "Nunito Sans";background:var(--card);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.mcard{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:8px;box-shadow:var(--sh1)}
+.mcard.off{opacity:.55}
+.mcard.esg{border-color:var(--red);background:var(--soft)}
+.mtop{display:flex;gap:8px;align-items:center}
+.mcard .nm{font-weight:800;font-size:17px;border-color:transparent;background:transparent;padding-left:4px}
+.mcard .nm:hover,.mcard .nm:focus{border-color:var(--line);background:var(--bg)}
+.mopts{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.mopts select,.mopts input[data-f=categoria]{width:auto;min-height:38px;padding:4px 10px;font-size:14px;flex:1 1 8em}
+.mopts .del{min-height:38px;padding:4px 12px;margin-left:auto}
+.sw{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;transition:background .15s;flex:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px #0004}
+.sw input:checked+i{background:var(--grn)}.sw.red input:checked+i{background:var(--red)}
+.sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:3px solid var(--mus);outline-offset:2px}
 #toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center}
 #toast.on{opacity:1}
 pre,.scroll{overflow-x:auto}
@@ -328,6 +380,7 @@ pre,.scroll{overflow-x:auto}
     <button id="voz" aria-pressed="false">Anunciar em voz</button>
     <button id="cheia">Tela cheia</button>
   </div>
+  <button class="ksomav" id="kSomAviso" hidden>🔊 Toque aqui para ligar o som dos pedidos</button>
   <div class="kstat" id="kStat"></div>
   <div class="klay" style="margin-top:12px">
     <div>
@@ -370,17 +423,27 @@ pre,.scroll{overflow-x:auto}
     <div><label class="lbl" for="cfMesas">Número de mesas</label><input id="cfMesas" type="number" min="1" max="99" inputmode="numeric"></div>
     <div><label class="lbl" for="cfPin">Trocar PIN do gerente</label><input id="cfPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Novo PIN"></div>
   </div>
-  <h2>Adicionar item</h2>
-  <form id="novoItem" class="mrow" style="border:0">
-    <input class="nm" id="niNome" placeholder="Nome" required aria-label="Nome do item">
-    <input id="niCat" placeholder="Categoria" list="catList" required aria-label="Categoria">
-    <input id="niPreco" placeholder="Preço" inputmode="decimal" required aria-label="Preço">
-    <select id="niSetor" aria-label="Preparado em"><option value="cozinha">Cozinha</option><option value="bar">Bar</option></select>
-    <button class="go" type="submit">Adicionar</button><span></span><span></span>
+  <form id="novoItem" class="addcard">
+    <h2>➕ Novo item no cardápio</h2>
+    <div class="addgrid">
+      <div class="f-nome"><label class="lbl" for="niNome">Nome do prato ou bebida</label><input id="niNome" placeholder="Ex.: Feijoada completa" required autocomplete="off"></div>
+      <div class="f-preco"><label class="lbl" for="niPreco">Preço</label><div class="money"><span>R$</span><input id="niPreco" placeholder="0,00" inputmode="decimal" required autocomplete="off"></div></div>
+    </div>
+    <label class="lbl">Categoria</label>
+    <div class="catpick" id="catPick"></div>
+    <input id="niCat" placeholder="Ou digite uma categoria nova" list="catList" required autocomplete="off" style="margin-top:6px">
+    <label class="lbl" style="margin-top:12px">Onde é preparado</label>
+    <div class="setpick" role="group" aria-label="Onde é preparado">
+      <button type="button" data-set="cozinha" aria-pressed="true"><span>🍳</span>Cozinha</button>
+      <button type="button" data-set="bar" aria-pressed="false"><span>🍹</span>Bar</button>
+    </div>
+    <input type="hidden" id="niSetor" value="cozinha">
+    <button class="pri addbtn" type="submit">Adicionar ao cardápio</button>
   </form>
   <datalist id="catList"></datalist>
-  <h2>Itens</h2>
-  <div class="mrow mhead"><span>Nome</span><span>Categoria</span><span>Preço (R$)</span><span>Preparado em</span><span>Ativo</span><span>Esgotado</span><span></span></div>
+  <div class="row" style="margin-top:26px"><h2 class="sp" style="margin:0">Itens do cardápio <span class="meta" id="mCount"></span></h2>
+    <input id="mBusca" type="search" placeholder="🔍 Buscar item" style="max-width:260px" autocomplete="off"></div>
+  <p class="meta" style="margin:4px 0 10px">Toque no nome ou no preço para editar. Salva sozinho.</p>
   <div id="mList"></div>
 </div></section>
 
@@ -400,7 +463,7 @@ const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const r2=n=>Math.round((+n||0)*100)/100;
 const store={get(k,d){try{const v=localStorage.getItem('vl_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('vl_'+k,JSON.stringify(v))}catch{}}};
 const VIEWS=['garcom','cozinha','gestao','cardapio'];
-const ST={novo:'Na fila',preparo:'Preparando',pronto:'Pronto',entregue:'Entregue',cancelado:'Cancelado'};
+const ST={novo:'Na cozinha',preparo:'Na cozinha',pronto:'Pronto',entregue:'Entregue',cancelado:'Cancelado'};
 const SET={cozinha:'Cozinha',bar:'Bar'};
 const ATIVOS=['novo','preparo','pronto'];
 const QO={cozinha:['Sem cebola','Sem sal','Ao ponto','Bem passado','Molho à parte','Para viagem'],bar:['Sem gelo','Com limão','Sem açúcar','Bem gelado']};
@@ -408,7 +471,7 @@ const FORMAS=['Pix','Crédito','Débito','Dinheiro'];
 
 let db=null,pedidos=[],contas=[],menu=[],mesasSt={},cfg={mesas:20,servico:10},loaded=false,prev=null;
 let st={scr:'mesas',mesa:null,cart:[],obs:'',cat:'Todos',q:'',urg:false,seg:false};
-let view='garcom',me=store.get('nome',''),est=store.get('est','cozinha'),somOn=false,vozOn=false,actx=null;
+let view='garcom',me=store.get('nome',''),est=store.get('est','cozinha'),somOn=store.get('som',true),vozOn=store.get('voz',true),actx=null;
 let unsubs=[],curDay=0,timer=0,modal=null;
 const busy=new Set(),armed=new Map();
 
@@ -595,11 +658,17 @@ function falaAviso(){const ps=avisos.map(id=>pedidos.find(p=>p.id===id)).filter(
 // libera o som no primeiro toque em qualquer lugar (o navegador exige um toque antes de tocar áudio)
 addEventListener('pointerdown',audio,{capture:true});
 function notificar(p){try{if(!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
-  const t='Pronto: '+mesaTxt(p.mesa),o={body:(p.itens||[]).map(i=>i.qtd+'× '+i.nome).join(', '),tag:p.id,requireInteraction:true,vibrate:[400,150,400],icon:'icon.svg',badge:'icon.svg'};
+  const t='🔔 PRONTO: '+mesaTxt(p.mesa).toUpperCase(),o={body:(p.itens||[]).map(i=>i.qtd+'× '+i.nome).join(', ')+'\nToque para abrir o alerta.',tag:'pronto-'+p.id,renotify:true,requireInteraction:true,silent:false,vibrate:[800,200,800,200,800,200,800],icon:'icon.svg',badge:'icon.svg',data:{url:location.href.split('#')[0]+'#garcom'}};
   swReg?swReg.showNotification(t,o):new Notification(t,o)}catch{}}
+// avisos já vistos pelo garçom (para reabrir só os que faltam quando o app volta)
+const avVistos=new Set(store.get('avok',[]));
+function marcarVisto(id){avVistos.add(id);store.set('avok',[...avVistos].slice(-200))}
+// quando o garçom volta para o app (pela notificação ou não), o alerta grande já está lá e toca de novo
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&avisos.length&&modo!=='cozinha'){renderAviso();chamar(falaAviso())}});
 function botaoNotif(){const b=$('#bNotif');b.hidden=!('Notification' in window)||Notification.permission!=='default'||modo==='cozinha'}
 $('#bNotif').addEventListener('click',async()=>{audio();try{await Notification.requestPermission()}catch{}botaoNotif();if(Notification.permission==='granted')toast('Avisos ativados neste aparelho')});
-setInterval(()=>{if(avisos.length&&modo!=='cozinha')chamar(falaAviso())},10000);
+setInterval(()=>{if(!avisos.length||modo==='cozinha')return;
+  if(document.hidden){for(const id of avisos){const p=pedidos.find(x=>x.id===id);if(p)notificar(p)}}else chamar(falaAviso())},10000);
 function pedirLogin(msg){
   modal={tipo:'login'};
   $('#ov').innerHTML=`<form class="md" id="fLogin"><h2>Entrar no sistema</h2><p class="meta">Use a conta do restaurante. Cada aparelho só precisa entrar uma vez.</p>
@@ -665,19 +734,19 @@ function renderCozinha(){
   const pr=pedidos.filter(p=>mine(p)&&p.status==='pronto').sort((a,b)=>b.prontoEm-a.prontoEm);
   const feitosHoje=pedidos.filter(p=>mine(p)&&p.prontoEm);
   const avg=feitosHoje.length?Math.round(feitosHoje.reduce((s,p)=>s+(p.prontoEm-t0(p)),0)/feitosHoje.length/60000):null;
-  $('#kStat').innerHTML=`<span><b>${act.filter(p=>p.status==='novo').length}</b> na fila</span><span><b>${act.filter(p=>p.status==='preparo').length}</b> preparando</span><span><b>${pr.length}</b> prontos</span><span><b>${feitosHoje.length}</b> feitos hoje</span><span>tempo médio <b>${avg==null?'–':avg+' min'}</b></span>`;
+  $('#kStat').innerHTML=`<span class="ks1"><b>${act.length}</b> na fila</span><span class="ks2"><b>${pr.length}</b> esperando garçom</span><span><b>${feitosHoje.length}</b> feitos hoje</span><span>tempo médio <b>${avg==null?'–':avg+' min'}</b></span>`;
   $('#kHeld').innerHTML=held.map(p=>`<div>Segurando <b>#${N(p)} ${esc(mesaTxt(p.mesa))}</b> · ${(p.itens||[]).map(i=>esc(i.qtd+'× '+i.nome)).join(', ')}</div>`).join('');
   $('#kGrid').innerHTML=act.length?act.map((p,ix)=>{
     const m=mins(t0(p)),late=m>=25?'late2':m>=15?'late1':'',f=new Set(p.feitos||[]),all=(p.itens||[]).length&&(p.itens||[]).every((_,i)=>f.has(i)),b=busy.has(p.id)?'disabled':'',id=esc(p.id);
-    return `<article class="kc ${p.status} ${late} ${all?'all':''}"><header><div><h3>#${N(p)} · ${esc(mesaTxt(p.mesa))}</h3><small>${ix+1}º da fila · ${p.status==='novo'?'novo':'preparando'}</small></div><div class="tm">${m}<small> min</small></div></header>
+    return `<article class="kc ${late} ${all?'all':''}"><header><div><h3>${esc(mesaTxt(p.mesa))}</h3><small>Pedido #${N(p)} · ${ix+1}º da fila</small></div><div class="tm">${m}<small> min</small></div></header>
     <div class="sub">${p.urgente?'<span class="urg">URGENTE</span>':''}${est==='tudo'?`<span class="tag" style="background:var(--kline);color:var(--kink)">${SET[setorOf(p)]}</span>`:''}<span>${esc(p.garcom)} · ${hora(p.criadoEm)}</span></div>
     <ul>${(p.itens||[]).map((i,x)=>`<li class="${f.has(x)?'ok':''}"><button data-act="chk" data-id="${id}" data-i="${x}" ${b}><b>${esc(i.qtd)}×</b><span>${esc(i.nome)}</span>${i.obs?`<small>${esc(i.obs)}</small>`:''}</button></li>`).join('')}</ul>
     ${p.obs?`<div class="kob">${esc(p.obs)}</div>`:''}
-    <div class="kact">${p.status==='novo'?`<button class="blue" data-act="st" data-st="preparo" data-id="${id}" ${b}>Começar</button>`:`<button class="ghost" style="background:transparent;color:var(--kink);border:1.5px solid var(--kline);flex:0 0 auto" data-act="st" data-st="novo" data-id="${id}" ${b}>Voltar</button>`}<button class="go" data-act="st" data-st="pronto" data-id="${id}" ${b}>Pronto</button></div></article>`}).join(''):`<div class="kempty">${loaded?'Tudo em dia. Nenhum pedido na fila.':'Carregando…'}</div>`;
+    <div class="kact"><button class="kpronto" data-act="st" data-st="pronto" data-id="${id}" ${b}>✓ PRONTO</button></div></article>`}).join(''):`<div class="kempty">${loaded?'Tudo em dia. Nenhum pedido na fila.':'Carregando…'}</div>`;
   const prod={};for(const p of act)(p.itens||[]).forEach((i,x)=>{if(!(p.feitos||[]).includes(x)){const k=i.nome;prod[k]=(prod[k]||0)+(+i.qtd||0)}});
   const pl=Object.entries(prod).sort((a,b)=>b[1]-a[1]);
   $('#kProd').innerHTML=pl.length?pl.map(([k,v])=>`<div><span>${esc(k)}</span><b>${v}</b></div>`).join(''):'<span class="meta">Nada pendente.</span>';
-  $('#kProntos').innerHTML=pr.length?pr.slice(0,12).map(p=>`<div class="kr"><span><b>#${N(p)}</b> ${esc(mesaTxt(p.mesa))} · ${esc(p.garcom)}<br><span class="meta">há ${dur(mins(p.prontoEm))}</span></span><button data-act="st" data-st="preparo" data-id="${esc(p.id)}">Desfazer</button></div>`).join(''):'<span class="meta">Nenhum.</span>';
+  $('#kProntos').innerHTML=pr.length?pr.slice(0,12).map(p=>`<div class="kr"><span><b>#${N(p)}</b> ${esc(mesaTxt(p.mesa))} · ${esc(p.garcom)}<br><span class="meta">há ${dur(mins(p.prontoEm))}</span></span><button data-act="st" data-st="novo" data-id="${esc(p.id)}">Desfazer</button></div>`).join(''):'<span class="meta">Nenhum.</span>';
   const mi=menu.filter(i=>i.ativo!==false&&(est==='tudo'||(i.setor||'cozinha')===est));
   $('#kEsg').innerHTML=mi.map(i=>`<div class="kr"><span>${esc(i.nome)}</span><button class="${i.esgotado?'on':''}" data-act="esg" data-id="${esc(i.id)}">${i.esgotado?'Esgotado':'Disponível'}</button></div>`).join('')||'<span class="meta">Sem itens.</span>';
 }
@@ -714,16 +783,28 @@ let mDirty=false;
 function renderCardapio(){
   const ae=document.activeElement;
   if(ae!==$('#cfMesas'))$('#cfMesas').value=cfg.mesas??20;
-  $('#catList').innerHTML=cats().map(c=>`<option value="${esc(c)}">`).join('');
+  const todas=[];for(const i of menu){const c=i.categoria||'Outros';if(!todas.includes(c))todas.push(c)}
+  $('#catList').innerHTML=todas.map(c=>`<option value="${esc(c)}">`).join('');
+  const curCat=$('#niCat').value.trim();
+  $('#catPick').innerHTML=todas.length?todas.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===curCat}">${esc(c)}</button>`).join(''):'<span class="meta">Digite a primeira categoria abaixo (ex.: Pratos, Bebidas, Sobremesas).</span>';
+  $('#mCount').textContent=menu.length?`(${menu.length})`:'';
   if($('#mList').contains(ae)){mDirty=true;return}mDirty=false;
-  $('#mList').innerHTML=menu.length?menu.map(i=>{const a=armed.get('del'+i.id)>Date.now();return `<div class="mrow" data-mid="${esc(i.id)}">
-    <input class="nm" data-f="nome" value="${esc(i.nome)}" aria-label="Nome">
-    <input data-f="categoria" value="${esc(i.categoria)}" list="catList" aria-label="Categoria">
-    <input data-f="preco" value="${esc((+i.preco||0).toFixed(2).replace('.',','))}" inputmode="decimal" aria-label="Preço">
-    <select data-f="setor" aria-label="Preparado em"><option value="cozinha">Cozinha</option><option value="bar" ${i.setor==='bar'?'selected':''}>Bar</option></select>
-    <label><input type="checkbox" data-f="ativo" ${i.ativo!==false?'checked':''}> Ativo</label>
-    <label><input type="checkbox" data-f="esgotado" ${i.esgotado?'checked':''}> Esgotado</label>
-    <button class="${a?'warn':'ghost'}" data-act="del" data-id="${esc(i.id)}">${a?'Confirmar':'Excluir'}</button></div>`}).join(''):`<div class="empty">${loaded?'Nenhum item ainda. Adicione acima ou <button class="pri" data-act="exemplo" style="margin-left:6px">Carregar cardápio de exemplo</button>':'Carregando…'}</div>`;
+  const q=($('#mBusca').value||'').trim().toLowerCase();
+  const lista=menu.filter(i=>!q||(i.nome+' '+i.categoria).toLowerCase().includes(q));
+  const grupos=todas.map(c=>[c,lista.filter(i=>(i.categoria||'Outros')===c)]).filter(([,l])=>l.length);
+  const card=i=>{const a=armed.get('del'+i.id)>Date.now();return `<div class="mcard ${i.esgotado?'esg':''} ${i.ativo===false?'off':''}" data-mid="${esc(i.id)}">
+    <div class="mtop"><input class="nm" data-f="nome" value="${esc(i.nome)}" aria-label="Nome">
+    <div class="money sm"><span>R$</span><input data-f="preco" value="${esc((+i.preco||0).toFixed(2).replace('.',','))}" inputmode="decimal" aria-label="Preço de ${esc(i.nome)}"></div></div>
+    <div class="mopts">
+      <select data-f="setor" aria-label="Preparado em"><option value="cozinha">🍳 Cozinha</option><option value="bar" ${i.setor==='bar'?'selected':''}>🍹 Bar</option></select>
+      <input data-f="categoria" value="${esc(i.categoria)}" list="catList" aria-label="Categoria de ${esc(i.nome)}">
+      <label class="sw"><input type="checkbox" data-f="ativo" ${i.ativo!==false?'checked':''}><i></i>No cardápio</label>
+      <label class="sw red"><input type="checkbox" data-f="esgotado" ${i.esgotado?'checked':''}><i></i>Esgotado</label>
+      <button class="${a?'warn':'ghost'} del" data-act="del" data-id="${esc(i.id)}" aria-label="Excluir ${esc(i.nome)}">${a?'Confirmar exclusão':'🗑'}</button>
+    </div></div>`};
+  $('#mList').innerHTML=!menu.length?`<div class="empty">${loaded?'Nenhum item ainda. Cadastre acima ou <button class="pri" data-act="exemplo" style="margin-left:6px">Carregar cardápio de exemplo</button>':'Carregando…'}</div>`
+    :!lista.length?'<div class="empty">Nenhum item encontrado.</div>'
+    :grupos.map(([c,l])=>`<div class="mgrp"><h3>${esc(c)} <span>${l.length}</span></h3><div class="mcards">${l.map(card).join('')}</div></div>`).join('');
 }
 
 function render(){
@@ -731,13 +812,14 @@ function render(){
   if(view==='cozinha')renderCozinha();
   if(view==='gestao')renderGestao();
   if(view==='cardapio')renderCardapio();
-  renderAviso();botaoNotif();
+  renderAviso();botaoNotif();somAviso();
 }
 
 /* ===== AÇÕES ===== */
 async function upd(id,patch){if(busy.has(id)||!db)return;busy.add(id);render();try{await db.doc('pedidos/'+id).update({...patch,atualizadoEm:Date.now()})}catch(e){fail(e)}finally{busy.delete(id);render()}}
 function setStatus(id,s){const now=Date.now(),p=pedidos.find(x=>x.id===id),patch={status:s};
   if(s==='preparo'&&!p?.iniciadoEm)patch.iniciadoEm=now;if(s==='pronto'){patch.prontoEm=now;patch.feitos=(p?.itens||[]).map((_,i)=>i)}
+  if(s==='novo'&&p?.status==='pronto'){patch.feitos=[];patch.prontoEm=null}
   if(s==='entregue')patch.entregueEm=now;if(s==='cancelado')patch.canceladoEm=now;return upd(id,patch)}
 function arm(k){if(armed.get(k)>Date.now()){armed.delete(k);return true}armed.set(k,Date.now()+3500);render();setTimeout(render,3600);return false}
 function addCart(m,qtd=1,obs=''){const l=st.cart.find(x=>x.mid===m.id&&x.obs===obs);if(l)l.qtd+=qtd;else st.cart.push({mid:m.id,nome:m.nome,preco:+m.preco||0,setor:m.setor==='bar'?'bar':'cozinha',qtd,obs})}
@@ -771,10 +853,10 @@ document.addEventListener('click',async e=>{
   else if(a==='confirmarConta')confirmarConta();
   else if(a==='nomeSug'){$('#inNome').value=b.dataset.o}
   else if(a==='est'){est=id;store.set('est',id);renderCozinha()}
-  else if(a==='chk'){const p=pedidos.find(x=>x.id===id);if(!p)return;const i=+b.dataset.i,f=new Set(p.feitos||[]);f.has(i)?f.delete(i):f.add(i);const patch={feitos:[...f].sort((x,y)=>x-y)};if(p.status==='novo'){patch.status='preparo';patch.iniciadoEm=Date.now()}upd(id,patch)}
+  else if(a==='chk'){const p=pedidos.find(x=>x.id===id);if(!p)return;const i=+b.dataset.i,f=new Set(p.feitos||[]);f.has(i)?f.delete(i):f.add(i);const patch={feitos:[...f].sort((x,y)=>x-y)};if(!p.iniciadoEm)patch.iniciadoEm=Date.now();upd(id,patch)}
   else if(a==='esg'){const m=menu.find(x=>x.id===id);if(!m||!db)return;b.disabled=true;try{await db.doc('cardapio/'+id).update({esgotado:!m.esgotado});toast(m.nome+(m.esgotado?' voltou ao cardápio':' esgotado'))}catch(err){fail(err)}}
-  else if(a==='avServido'){avisos=avisos.filter(x=>x!==id);setStatus(id,'entregue');renderAviso()}
-  else if(a==='avOk'){avisos=avisos.filter(x=>x!==id);renderAviso()}
+  else if(a==='avServido'){avisos=avisos.filter(x=>x!==id);marcarVisto(id);fecharNotif(id);setStatus(id,'entregue');renderAviso()}
+  else if(a==='avOk'){avisos=avisos.filter(x=>x!==id);marcarVisto(id);fecharNotif(id);renderAviso()}
   else if(a==='exemplo')carregarExemplo(b);
   else if(a==='sair'){if(arm('sair')){try{await firebase.auth().signOut()}catch{}location.reload()}else{b.textContent='Toque de novo para sair'}}
   else if(a==='del'){if(arm('del'+id)){try{await db.doc('cardapio/'+id).delete();toast('Item excluído')}catch(err){fail(err)}}}
@@ -800,8 +882,13 @@ $('#lines').addEventListener('change',e=>{if(e.target.dataset.obs!=null)renderCa
 $('#obsGeral').addEventListener('input',e=>st.obs=e.target.value);
 $('#urgente').addEventListener('change',e=>st.urg=e.target.checked);
 $('#segurar').addEventListener('change',e=>st.seg=e.target.checked);
-$('#som').addEventListener('click',()=>{audio();somOn=!somOn;$('#som').setAttribute('aria-pressed',somOn);if(somOn)beep(1)});
-$('#voz').addEventListener('click',()=>{vozOn=!vozOn;$('#voz').setAttribute('aria-pressed',vozOn);if(vozOn)falar('Anúncio de voz ligado')});
+$('#som').addEventListener('click',()=>{audio();somOn=!somOn;store.set('som',somOn);$('#som').setAttribute('aria-pressed',somOn);if(somOn)sirene();somAviso()});
+$('#voz').addEventListener('click',()=>{vozOn=!vozOn;store.set('voz',vozOn);$('#voz').setAttribute('aria-pressed',vozOn);if(vozOn)falar('Anúncio de voz ligado')});
+$('#som').setAttribute('aria-pressed',somOn);$('#voz').setAttribute('aria-pressed',vozOn);
+// faixa "toque para ligar o som": o celular só libera áudio depois de um toque na página
+function somAviso(){const b=$('#kSomAviso');if(b)b.hidden=!(view==='cozinha'&&somOn&&(!actx||actx.state!=='running'))}
+$('#kSomAviso').addEventListener('click',()=>{audio();setTimeout(()=>{sirene();somAviso();toast('Som ligado')},150)});
+addEventListener('pointerdown',()=>setTimeout(somAviso,200));
 $('#cheia').addEventListener('click',async()=>{manterLigada();try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{toast('Tela cheia não disponível aqui')}});
 $('#enviar').addEventListener('click',async()=>{
   if(!db){toast('Sem conexão com os dados');return}
@@ -829,8 +916,20 @@ $('#mList').addEventListener('change',async e=>{
 });
 $('#novoItem').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;
   const p=preco($('#niPreco').value);if(p==null){toast('Preço inválido');return}
-  try{await db.collection('cardapio').add({nome:$('#niNome').value.trim(),categoria:$('#niCat').value.trim(),preco:p,setor:$('#niSetor').value,ativo:true,esgotado:false,ordem:Date.now()});
-    $('#niNome').value='';$('#niPreco').value='';$('#niNome').focus();toast('Item adicionado')}catch(err){fail(err)}});
+  const nome=$('#niNome').value.trim(),cat=$('#niCat').value.trim();
+  if(!nome){toast('Digite o nome');$('#niNome').focus();return}if(!cat){toast('Escolha ou digite a categoria');$('#niCat').focus();return}
+  if(menu.some(i=>i.nome.trim().toLowerCase()===nome.toLowerCase())){toast('Já existe um item com esse nome');$('#niNome').select();return}
+  const btn=e.target.querySelector('.addbtn');btn.disabled=true;
+  try{await db.collection('cardapio').add({nome,categoria:cat,preco:p,setor:$('#niSetor').value,ativo:true,esgotado:false,ordem:Date.now()});
+    $('#niNome').value='';$('#niPreco').value='';$('#niNome').focus();toast('✓ '+nome+' adicionado em '+cat)}catch(err){fail(err)}finally{btn.disabled=false}});
+// escolher categoria e setor com um toque; a categoria sugere o setor (Bebidas → Bar)
+function setSetor(s){$('#niSetor').value=s;document.querySelectorAll('.setpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===s))}
+function sugereSetor(cat){const l=menu.filter(i=>(i.categoria||'')===cat);if(l.length)setSetor(l.filter(i=>i.setor==='bar').length>l.length/2?'bar':'cozinha');else if(/bebid|drink|suco|cervej|refri|vinho|caf[eé]|bar/i.test(cat))setSetor('bar')}
+$('#catPick').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;$('#niCat').value=b.dataset.cat;sugereSetor(b.dataset.cat);
+  document.querySelectorAll('#catPick button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#niNome').value?$('#niPreco').focus():$('#niNome').focus()});
+$('#niCat').addEventListener('input',e=>{const v=e.target.value.trim();sugereSetor(v);document.querySelectorAll('#catPick button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===v))});
+document.querySelector('.setpick').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b)setSetor(b.dataset.set)});
+$('#mBusca').addEventListener('input',()=>renderCardapio());
 async function salvaCfg(){if(!db)return;const n=Math.round(+$('#cfMesas').value);
   if(!(n>=1&&n<=99)){toast('Use de 1 a 99 mesas');return}
   try{await db.doc('config/geral').set({...cfg,mesas:n,servico:0});toast('Salvo')}catch(err){fail(err)}}
@@ -850,10 +949,17 @@ function alertas(){
     for(const p of pedidos){const o=prev.get(p.id),c=cur.get(p.id);
       if(c==='novo'&&o!=='novo'&&o!=='preparo'&&(est==='tudo'||setorOf(p)===est))nov.push(p);
       if(o&&!o.startsWith('pronto')&&p.status==='pronto'&&meL&&String(p.garcom).toLowerCase()===meL)pr.push(p)}
-    if(nov.length&&view==='cozinha'){if(somOn)beep(3);if(vozOn)falar(nov.map(p=>(p.urgente?'Urgente, ':'')+'novo pedido, '+mesaTxt(p.mesa)).join('. '))}
+    if(nov.length&&view==='cozinha'){if(somOn)sirene();try{navigator.vibrate?.([600,200,600])}catch{}if(vozOn)setTimeout(()=>falar(nov.map(p=>(p.urgente?'Urgente, ':'')+'novo pedido, '+mesaTxt(p.mesa)).join('. ')),somOn?2500:0)}
     if(pr.length&&modo!=='cozinha'){for(const p of pr){if(!avisos.includes(p.id))avisos.push(p.id);notificar(p)}renderAviso();chamar(falaAviso())}}
+  else if(modo!=='cozinha'&&me){
+    // primeira carga (app aberto pela notificação ou reaberto): mostra os prontos dele ainda não vistos (últimos 60 min)
+    const meL=me.toLowerCase(),lim=Date.now()-36e5;
+    for(const p of pedidos)if(p.status==='pronto'&&String(p.garcom).toLowerCase()===meL&&(p.prontoEm||0)>lim&&!avVistos.has(p.id)&&!avisos.includes(p.id))avisos.push(p.id);
+    if(avisos.length){renderAviso();chamar(falaAviso())}
+  }
   prev=cur;
 }
+function fecharNotif(id){try{swReg?.getNotifications({tag:'pronto-'+id}).then(l=>l.forEach(n=>n.close()))}catch{}}
 function sub(){
   for(const u of unsubs)u();unsubs=[];curDay=dayStart();prev=null;clearTimeout(timer);
   timer=setTimeout(()=>{live(false,'Sem conexão');note(pedidos.length?'Sem conexão: os dados podem estar desatualizados.':'Não foi possível alcançar os dados ainda…')},10000);
