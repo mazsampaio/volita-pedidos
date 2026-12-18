@@ -1,6 +1,6 @@
 # Vó Lita – Sistema de pedidos
 
-O garçom lança o pedido no celular e ele aparece na hora no tablet da cozinha ou do bar.
+O garçom lança o pedido no celular e ele aparece na hora no tablet da cozinha.
 O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (grátis no plano Spark).
 
 ## Arquivos
@@ -10,7 +10,7 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 | `index.html` | O sistema inteiro |
 | `firebase-config.js` | A configuração do seu Firebase (você preenche) |
 | `firestore.rules` | As regras do banco (já coladas no Firebase) |
-| `manifest.webmanifest`, `icon.svg` | Ícone para "Adicionar à tela inicial" |
+| `manifest.webmanifest`, pasta `img/` | Logo e ícones para "Adicionar à tela inicial" |
 
 ---
 
@@ -52,16 +52,15 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 1. Abra o endereço e digite seu nome (fica salvo no aparelho).
    Todo aparelho começa no **modo garçom**: só a tela de pedidos, sem Cozinha, Gestão e Cardápio.
 2. No aparelho do dono, toque em **Modo** (canto de cima) → **Gerente** e crie o **PIN do gerente** (4 a 8 números).
-   No tablet da cozinha, toque em **Modo** → **Tablet da cozinha e bar** e digite o PIN.
+   No tablet da cozinha, toque em **Modo** → **Tablet da cozinha** e digite o PIN.
    O PIN pode ser trocado em **Cardápio → Trocar PIN do gerente**.
 3. Vá em **Cardápio**, clique em **Carregar cardápio de exemplo** (ou cadastre os seus pratos). Defina o número de mesas.
 4. **Celular do garçom:** abra o endereço → menu do navegador → **Adicionar à tela inicial**. Fica como um app.
    Toque em **Ativar avisos** e permita as notificações.
    Quando a cozinha marca **Pronto**, o celular apita, vibra e mostra a mesa e os pratos na tela inteira.
    O aviso só sai quando o garçom toca em **Já servi na mesa** ou **Vou buscar agora**; enquanto não servir, o celular volta a apitar a cada 20 segundos.
-5. **Tablet ou celular da cozinha:** abra na aba **Cozinha e bar**, escolha a estação e toque na faixa amarela **Toque aqui para ligar o som** (o celular só libera som depois de um toque). Som e voz já vêm ligados. Toque em **Tela cheia** (a tela fica sempre ligada). Deixe o aparelho fora do modo silencioso.
-   Cada pedido tem só um botão: **✓ PRONTO**. Errou? Use **Desfazer** em "Prontos esperando garçom".
-   Se tiver um tablet no bar, deixe nele a estação **Bar**: as bebidas vão só para lá.
+5. **Tablet ou celular da cozinha:** abra na aba **Cozinha** e toque na faixa amarela **Toque aqui para ligar o som** (o celular só libera som depois de um toque). Som e voz já vêm ligados. Toque em **Tela cheia** (a tela fica sempre ligada). Deixe o aparelho fora do modo silencioso.
+   Cada mesa tem um card só, com tudo o que ela pediu (refeição, bebida, sorvete) e um único botão: **✓ PRONTO**. Errou? Use **Desfazer** em "Prontos esperando garçom".
 
 ---
 
@@ -70,21 +69,21 @@ O site fica no **GitHub Pages** (grátis). Os pedidos ficam no **Firebase** (gr�
 **Garçom**
 - **Mapa de mesas** com cores: livre, ocupada, na cozinha, pronto para servir (verde piscando) e pediu a conta.
 - Toca na mesa → **Adicionar itens** → busca ou categorias → observações rápidas (sem cebola, ao ponto, sem gelo…) → Enviar.
-- Pratos vão para a cozinha e bebidas para o bar, automaticamente.
+- Tudo vai para a cozinha. No cardápio, cada item é **Refeição** (aparece em destaque no card) ou **Bebida / sorvete**.
 - **Urgente** passa o pedido na frente. **Segurar** deixa o prato principal esperando até o garçom tocar em **Liberar**.
 - **Repetir** lança de novo uma rodada igual.
 - Quando fica pronto, o celular apita e vibra. A aba **Para servir** mostra o que buscar.
 - **Fechar conta** (sem taxa de serviço): desconto, divisão por pessoa, vários pagamentos (Pix, crédito, débito, dinheiro com troco) e **Copiar conta** para mandar no WhatsApp.
 
-**Cozinha / Bar**
-- Fila na ordem de chegada, com urgentes primeiro e tempo correndo (laranja a partir de 15 min, vermelho a partir de 25).
-- Toque em cada item para riscar o que já saiu. **Pronto** avisa o garçom.
+**Cozinha**
+- Um card por mesa: se a mesa pedir mais coisas antes de ficar pronto, entra no mesmo card. Refeições em destaque no topo; bebidas e sorvetes embaixo, em "Acompanha". com urgentes primeiro e tempo correndo (laranja a partir de 15 min, vermelho a partir de 25).
+- **Pronto** avisa o garçom de tudo da mesa de uma vez.
 - **Produzir agora**: soma o que falta fazer (ex.: 5× Feijoada) para preparar em lote.
 - **Esgotar itens**: o prato some na hora do celular dos garçons.
 - **Desfazer** se marcou pronto por engano.
 
 **Gestão**
-- Recebido no dia, valor em aberto, ticket médio, gasto por pessoa e tempo médio de cozinha e bar.
+- Escolha o período: Hoje, Ontem, Últimos 7 dias, Este mês, Mês passado ou datas no calendário.
 - Pedidos por hora, formas de pagamento, mais vendidos e vendas por garçom.
 - **Copiar planilha** das contas fechadas para colar no Excel ou Google Planilhas.
 
